@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: cityflow-dashboard
+    env: static
+    buildCommand: |
+      git clone https://github.com/flutter/flutter.git -b stable
+      export PATH="$PATH:$(pwd)/flutter/bin"
+      flutter config --enable-web
+      flutter pub get
+      flutter build web --release
+    staticPublishPath: build/web
